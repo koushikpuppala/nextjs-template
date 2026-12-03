@@ -1,5 +1,5 @@
 import type { ToastViewportProps } from 'types/components'
-import { cn } from 'utils/cn'
+import { classNames } from 'utils/class-names'
 import { Button } from './button'
 
 const STYLES = {
@@ -14,7 +14,7 @@ export const ToastViewport = ({ toasts, onDismiss }: ToastViewportProps) => (
 		{toasts.map(entry => (
 			<div
 				key={entry.id}
-				className={cn(
+				className={classNames(
 					'flex items-start justify-between gap-3 rounded-md border bg-background p-3 text-sm shadow',
 					STYLES[entry.type],
 				)}>
