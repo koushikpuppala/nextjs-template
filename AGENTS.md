@@ -83,6 +83,10 @@ CI (`.github/workflows/test.yml`) runs lint, build, unit tests, a Docker build, 
 - pnpm refuses releases younger than a day (`minimumReleaseAge`). Do not add `minimumReleaseAgeExclude` entries to get around it: wait a day or pin the previous version.
 - Browser automation tabs that are not in front never finish React's streaming swap, so a page can look stuck on its loading text. Bring the tab to the front.
 
+## Context files
+
+- [src/actions/AGENTS.md](src/actions/AGENTS.md) (server actions and server side data loaders that call the backend)
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
