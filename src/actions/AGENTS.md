@@ -13,6 +13,10 @@ Server actions and server side data loaders. This is the only code that calls th
 | notes/delete-note.ts | server action: validate id, `DELETE`, refresh                           |
 | notes/get-notes.ts   | data loader for a server component. Not a server action                 |
 
+## Data flow (Notes example)
+
+`app/notes/page.tsx` (server) wraps `NotesLoader` (server, loads data with `get-notes`) in `Suspense`. It passes the notes to `NotesView` (client). The form (`NoteForm`) validates with zod, then `NotesView` calls a server action. The action validates again, calls the NestJS API through `lib/api-client`, and on success calls `revalidatePath('/notes')`, so the server sends new `notes` props. A toast shows the backend's message.
+
 ## Conventions
 
 - A file with `'use server'` on top may export only async functions (a Next.js rule). Types, schemas and constants go in `types`, `validations` and `constants`.
