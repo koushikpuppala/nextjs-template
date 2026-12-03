@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from 'vitest'
-import { createNote } from './create-note'
+import { createNote } from './createNote'
 
 const revalidatePath = vi.fn()
 

@@ -47,6 +47,15 @@
 			},
 			"performance": {
 				"noNamespaceImport": "error"
+			},
+			"style": {
+				"useFilenamingConvention": {
+					"level": "error",
+					"options": {
+						"strictCase": false,
+						"filenameCases": ["camelCase", "PascalCase"]
+					}
+				}
 			}
 		}
 	},

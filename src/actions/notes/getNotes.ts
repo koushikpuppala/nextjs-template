@@ -1,5 +1,5 @@
 import { NOTES_PATH } from 'constants/api'
-import { apiFetch } from 'lib/api-client'
+import { apiFetch } from 'lib/apiClient'
 import type { ApiResponse } from 'types/api'
 import type { Note } from 'types/notes'
 

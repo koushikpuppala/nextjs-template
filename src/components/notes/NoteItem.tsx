@@ -1,10 +1,10 @@
 'use client'
 
 import { useState } from 'react'
-import { Button } from 'components/ui/button'
+import { Button } from 'components/ui/Button'
 import type { NoteItemProps } from 'types/components'
-import { formatDate } from 'utils/format-date'
-import { NoteForm } from './note-form'
+import { formatDate } from 'utils/formatDate'
+import { NoteForm } from './NoteForm'
 
 export const NoteItem = ({ note, onUpdate, onDelete }: NoteItemProps) => {
 	const [editing, setEditing] = useState(false)

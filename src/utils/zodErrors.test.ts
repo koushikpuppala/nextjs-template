@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { noteSchema } from 'validations/notes'
-import { zodFieldErrors } from './zod-errors'
+import { zodFieldErrors } from './zodErrors'
 
 it('keeps the first message for each field', () => {
 	const result = noteSchema.safeParse({ title: '', content: 'x'.repeat(6000) })

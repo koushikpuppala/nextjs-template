@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
-import { apiFetch } from './api-client'
+import { apiFetch } from './apiClient'
 
 const respond = (body: unknown, ok = true) =>
 	vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok, json: async () => body }))

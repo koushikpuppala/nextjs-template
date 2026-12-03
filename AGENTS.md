@@ -28,15 +28,15 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 
 ## Folder map (`src`)
 
-| Folder                     | Holds                                                                                          |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| `app`                      | routes only: layouts, pages, route handlers. Keep logic out of it                              |
-| `components`               | UI. `ui/` is generic (button, text field, toast), the rest is grouped by feature (`notes/`)    |
-| `actions`                  | server actions and the server side data loader, with the data flow (see its AGENTS.md)         |
-| `lib`, `utils`             | helpers that touch the outside (`api-client`, `api-path`) and pure helpers (`classNames`, ...) |
-| `contexts`, `reducers`     | React contexts (toasts) and state logic kept out of components (`form`)                        |
-| `validations`, `constants` | zod schemas, and fixed values (backend URL, routes, limits)                                    |
-| `types`, `styles`          | every shared type, and `globals.css` with the colour tokens                                    |
+| Folder                     | Holds                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| `app`                      | routes only: layouts, pages, route handlers. Keep logic out of it                            |
+| `components`               | UI. `ui/` is generic (button, text field, toast), the rest is grouped by feature (`notes/`)  |
+| `actions`                  | server actions and the server side data loader, with the data flow (see its AGENTS.md)       |
+| `lib`, `utils`             | helpers that touch the outside (`apiClient`, `apiPath`) and pure helpers (`classNames`, ...) |
+| `contexts`, `reducers`     | React contexts (toasts) and state logic kept out of components (`form`)                      |
+| `validations`, `constants` | zod schemas, and fixed values (backend URL, routes, limits)                                  |
+| `types`, `styles`          | every shared type, and `globals.css` with the colour tokens                                  |
 
 ## Add a feature
 
@@ -48,6 +48,7 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 ## Rules
 
 - Biome formats: tabs, single quotes (also in JSX), no semicolons, 100 columns, trailing commas. Run `pnpm check` before committing.
+- File names are camelCase (`formatDate.ts`, `createNote.ts`), and React component and context files are PascalCase (`NoteForm.tsx`, `ToastContext.tsx`). Biome enforces it (`useFilenamingConvention`). Framework files keep their required names (`page.tsx`, `layout.tsx`, `route.ts`).
 - Never use `any`. Prefer small single purpose components and modules.
 - Use arrow functions (`const x = () => {}`), not the `function` keyword (Biome plugin `no-function-declaration`). Pages, layouts and components are `const` arrow functions with a default export at the end.
 - Declare types in `src/types` and import them with `import type` (Biome plugin `no-local-type-declaration`; exempt: tests and `src/types`). Component props types go in `types/components.ts`.
@@ -63,7 +64,7 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 ## Gotchas
 
 - Cache Components is on: reading data in a page needs a `Suspense` boundary around the component that reads it, or the build fails.
-- Dates are formatted in UTC (`utils/format-date`) so the server and the browser print the same text. A local time zone would cause hydration errors.
+- Dates are formatted in UTC (`utils/formatDate`) so the server and the browser print the same text. A local time zone would cause hydration errors.
 - pnpm refuses releases younger than a day (`minimumReleaseAge`). Do not add `minimumReleaseAgeExclude` entries: wait a day or pin the previous version.
 - Browser automation tabs that are not in front never finish React's streaming swap, so a page can look stuck on its loading text. Bring the tab to the front.
 - On every merge to `master`, `.github/workflows/release.yml` runs semantic-release, which pushes a `chore(release): x.y.z [skip ci]` commit and tags it. Pull before you start work, and keep `master` open to pushes from `github-actions[bot]`. The job only runs in `koushikpuppala/nextjs-template`.

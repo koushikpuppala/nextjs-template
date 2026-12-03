@@ -3,16 +3,16 @@ import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
 import { ToastProvider } from 'contexts/ToastContext'
 import type { Note } from 'types/notes'
-import { NotesView } from './notes-view'
+import { NotesView } from './NotesView'
 
 const createNote = vi.fn()
 const deleteNote = vi.fn()
 
-vi.mock('actions/notes/create-note', () => ({
+vi.mock('actions/notes/createNote', () => ({
 	createNote: (values: unknown) => createNote(values),
 }))
-vi.mock('actions/notes/update-note', () => ({ updateNote: vi.fn() }))
-vi.mock('actions/notes/delete-note', () => ({ deleteNote: (id: string) => deleteNote(id) }))
+vi.mock('actions/notes/updateNote', () => ({ updateNote: vi.fn() }))
+vi.mock('actions/notes/deleteNote', () => ({ deleteNote: (id: string) => deleteNote(id) }))
 
 const note: Note = {
 	id: 'n1',

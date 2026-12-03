@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Suspense } from 'react'
-import { NotesLoader } from 'components/notes/notes-loader'
+import { NotesLoader } from 'components/notes/NotesLoader'
 import { ROUTES } from 'constants/routes'
 
 export const metadata: Metadata = { title: 'Notes' }
