@@ -39,7 +39,7 @@ src/
   components/     ui/ (button, text field, toast) and notes/ (the example)
   actions/        server actions and the data loader for notes
   lib/            api-client (calls the backend), api-path (checks ids)
-  utils/          pure helpers (cn, formatDate, response, zod errors)
+  utils/          pure helpers (classNames, formatDate, response, zod errors)
   contexts/       ToastContext
   reducers/       form reducer
   validations/    zod schemas

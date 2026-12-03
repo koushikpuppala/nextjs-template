@@ -1,5 +1,5 @@
 import type { ButtonProps } from 'types/components'
-import { cn } from 'utils/cn'
+import { classNames } from 'utils/class-names'
 
 const VARIANTS = {
 	primary: 'bg-foreground text-background hover:opacity-90',
@@ -15,7 +15,7 @@ export const Button = ({
 }: ButtonProps) => (
 	<button
 		type={type}
-		className={cn(
+		className={classNames(
 			'rounded-md px-3 py-1.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50',
 			'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground',
 			VARIANTS[variant],

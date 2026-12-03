@@ -28,15 +28,15 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 
 ## Folder map (`src`)
 
-| Folder                     | Holds                                                                                       |
-| -------------------------- | ------------------------------------------------------------------------------------------- |
-| `app`                      | routes only: layouts, pages, route handlers. Keep logic out of it                           |
-| `components`               | UI. `ui/` is generic (button, text field, toast), the rest is grouped by feature (`notes/`) |
-| `actions`                  | server actions and the server side data loader, with the data flow (see its AGENTS.md)      |
-| `lib`, `utils`             | helpers that touch the outside (`api-client`, `api-path`) and pure helpers (`cn`, ...)      |
-| `contexts`, `reducers`     | React contexts (toasts) and state logic kept out of components (`form`)                     |
-| `validations`, `constants` | zod schemas, and fixed values (backend URL, routes, limits)                                 |
-| `types`, `styles`          | every shared type, and `globals.css` with the colour tokens                                 |
+| Folder                     | Holds                                                                                          |
+| -------------------------- | ---------------------------------------------------------------------------------------------- |
+| `app`                      | routes only: layouts, pages, route handlers. Keep logic out of it                              |
+| `components`               | UI. `ui/` is generic (button, text field, toast), the rest is grouped by feature (`notes/`)    |
+| `actions`                  | server actions and the server side data loader, with the data flow (see its AGENTS.md)         |
+| `lib`, `utils`             | helpers that touch the outside (`api-client`, `api-path`) and pure helpers (`classNames`, ...) |
+| `contexts`, `reducers`     | React contexts (toasts) and state logic kept out of components (`form`)                        |
+| `validations`, `constants` | zod schemas, and fixed values (backend URL, routes, limits)                                    |
+| `types`, `styles`          | every shared type, and `globals.css` with the colour tokens                                    |
 
 ## Add a feature
 

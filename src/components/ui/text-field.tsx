@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import type { TextFieldProps } from 'types/components'
-import { cn } from 'utils/cn'
+import { classNames } from 'utils/class-names'
 
 const INPUT =
 	'w-full rounded-md border bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground disabled:opacity-50'
@@ -26,7 +26,7 @@ export const TextField = ({
 		disabled,
 		'aria-invalid': Boolean(error),
 		'aria-describedby': error ? `${id}-error` : undefined,
-		className: cn(INPUT, error ? 'border-red-600' : 'border-foreground/30'),
+		className: classNames(INPUT, error ? 'border-red-600' : 'border-foreground/30'),
 	}
 
 	return (
