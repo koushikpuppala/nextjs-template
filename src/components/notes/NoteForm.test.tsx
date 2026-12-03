@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
-import { NoteForm } from './note-form'
+import { NoteForm } from './NoteForm'
 
 it('shows an error and does not submit an empty title', async () => {
 	const onSubmit = vi.fn()

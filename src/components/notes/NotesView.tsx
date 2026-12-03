@@ -1,14 +1,14 @@
 'use client'
 
-import { createNote } from 'actions/notes/create-note'
-import { deleteNote } from 'actions/notes/delete-note'
-import { updateNote } from 'actions/notes/update-note'
+import { createNote } from 'actions/notes/createNote'
+import { deleteNote } from 'actions/notes/deleteNote'
+import { updateNote } from 'actions/notes/updateNote'
 import { useToast } from 'contexts/ToastContext'
 import type { ApiResponse } from 'types/api'
 import type { NotesViewProps } from 'types/components'
 import type { NoteFormValues } from 'types/notes'
-import { NoteForm } from './note-form'
-import { NoteItem } from './note-item'
+import { NoteForm } from './NoteForm'
+import { NoteItem } from './NoteItem'
 
 /**
  * The interactive part of the page. It receives the notes from the server component above it,

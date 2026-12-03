@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { pathId } from './api-path'
+import { pathId } from './apiPath'
 
 describe('pathId', () => {
 	it('lets ordinary ids through', () => {

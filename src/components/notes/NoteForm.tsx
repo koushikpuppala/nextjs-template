@@ -1,12 +1,12 @@
 'use client'
 
 import { useReducer } from 'react'
-import { Button } from 'components/ui/button'
-import { TextField } from 'components/ui/text-field'
+import { Button } from 'components/ui/Button'
+import { TextField } from 'components/ui/TextField'
 import { createFormState, formReducer } from 'reducers/form'
 import type { NoteFormProps } from 'types/components'
 import type { NoteFormValues } from 'types/notes'
-import { zodFieldErrors } from 'utils/zod-errors'
+import { zodFieldErrors } from 'utils/zodErrors'
 import { noteSchema } from 'validations/notes'
 
 const EMPTY: NoteFormValues = { title: '', content: '' }

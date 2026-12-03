@@ -1,5 +1,5 @@
 import type { ButtonProps } from 'types/components'
-import { classNames } from 'utils/class-names'
+import { classNames } from 'utils/classNames'
 
 const VARIANTS = {
 	primary: 'bg-foreground text-background hover:opacity-90',

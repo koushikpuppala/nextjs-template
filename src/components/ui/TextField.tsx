@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import type { TextFieldProps } from 'types/components'
-import { classNames } from 'utils/class-names'
+import { classNames } from 'utils/classNames'
 
 const INPUT =
 	'w-full rounded-md border bg-transparent px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground disabled:opacity-50'

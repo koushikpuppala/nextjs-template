@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useMemo, useRef, useState } from 'react'
-import { ToastViewport } from 'components/ui/toast-viewport'
+import { ToastViewport } from 'components/ui/ToastViewport'
 import type { RootLayoutProps } from 'types/components'
 import type { ToastContextType, ToastEntry, ToastType } from 'types/toast'
 

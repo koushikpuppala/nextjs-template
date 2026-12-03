@@ -3,7 +3,7 @@
 import { revalidatePath } from 'next/cache'
 import { NOTES_PATH } from 'constants/api'
 import { ROUTES } from 'constants/routes'
-import { apiFetch } from 'lib/api-client'
+import { apiFetch } from 'lib/apiClient'
 import type { ApiResponse } from 'types/api'
 import type { Note, NoteFormValues } from 'types/notes'
 import { errorResponse } from 'utils/response'

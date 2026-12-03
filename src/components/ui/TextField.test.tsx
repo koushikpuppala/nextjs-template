@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { expect, it, vi } from 'vitest'
-import { TextField } from './text-field'
+import { TextField } from './TextField'
 
 it('connects each label to its own input, even with two fields of the same name', async () => {
 	const first = vi.fn()

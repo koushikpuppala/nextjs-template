@@ -38,7 +38,7 @@ src/
   app/            routes only: layout, pages, health route
   components/     ui/ (button, text field, toast) and notes/ (the example)
   actions/        server actions and the data loader for notes
-  lib/            api-client (calls the backend), api-path (checks ids)
+  lib/            apiClient (calls the backend), apiPath (checks ids)
   utils/          pure helpers (classNames, formatDate, response, zod errors)
   contexts/       ToastContext
   reducers/       form reducer
@@ -52,7 +52,7 @@ src/
 
 ```
 app/notes/page.tsx            server: the page
-  NotesLoader                 server: loads the notes (actions/notes/get-notes)
+  NotesLoader                 server: loads the notes (actions/notes/getNotes)
     NotesView                 client: the list and the form
       NoteForm                client: form state in a reducer, checks with zod
         server action         server: checks again, calls the API, refreshes the page

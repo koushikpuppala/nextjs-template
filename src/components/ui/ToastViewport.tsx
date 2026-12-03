@@ -1,6 +1,6 @@
 import type { ToastViewportProps } from 'types/components'
-import { classNames } from 'utils/class-names'
-import { Button } from './button'
+import { classNames } from 'utils/classNames'
+import { Button } from './Button'
 
 const STYLES = {
 	success: 'border-green-600/60',
