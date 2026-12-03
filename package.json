@@ -1,0 +1,42 @@
+{
+	"name": "nextjs-template",
+	"version": "0.0.0",
+	"private": true,
+	"scripts": {
+		"dev": "next dev",
+		"build": "next build",
+		"start": "next start",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "biome lint",
+		"check": "biome check",
+		"format": "biome format --write",
+		"lint:fix": "biome lint --write"
+	},
+	"dependencies": {
+		"next": "~16.4.6",
+		"react": "~19.3.1",
+		"react-dom": "~19.3.1"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "~2.6.9",
+		"@tailwindcss/turbopack": "~4.3.5",
+		"@testing-library/dom": "~10.4.2",
+		"@testing-library/react": "~16.3.3",
+		"@types/node": "~26.6.11",
+		"@types/react": "~19.3.3",
+		"@types/react-dom": "~19.3.0",
+		"@vitejs/plugin-react": "~6.3.1",
+		"jsdom": "~31.0.1",
+		"tailwindcss": "~4.3.5",
+		"typescript": "~7.0.2",
+		"vitest": "~5.1.2"
+	},
+	"packageManager": "pnpm@12.23.0",
+	"description": "A basic Next.js template with Tailwind, Biome, Vitest, a health route and a Dockerfile.",
+	"author": "Koushikpuppala <support@koushikpuppala.com> (https://koushikpuppala.com)",
+	"license": "MIT",
+	"repository": "https://github.com/koushikpuppala/nextjs-template.git",
+	"bugs": "https://github.com/koushikpuppala/nextjs-template/issues",
+	"homepage": "https://koushikpuppala.com"
+}
