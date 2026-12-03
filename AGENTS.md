@@ -16,6 +16,12 @@ pnpm build
 pnpm test          # vitest run, *.test.ts(x) beside the code
 pnpm check         # biome check (lint and format)
 pnpm lint:fix
+
+# First time only
+cp .env.example .env.local
+
+# Docker image (listens on 3000)
+docker build -t nextjs-template . && docker run -p 3000:3000 nextjs-template
 ```
 
 CI (`.github/workflows/test.yml`) runs lint, build, unit tests, a Docker build, a dependency audit and a secret scan on every pull request. PR titles must follow Conventional Commits (`pr-title.yml`).
@@ -31,7 +37,7 @@ CI (`.github/workflows/test.yml`) runs lint, build, unit tests, a Docker build, 
 - Tests live beside the source (`*.test.ts`, `*.test.tsx`).
 - Use theme colours and tokens from `src/app/globals.css`, never a hex value written into a class.
 - Secrets live in `.env*` files, never commit or print them. Add every setting to `.env.example` and `environment.d.ts`.
-- The Dockerfile builds with `pnpm@12.23.0`, which must stay equal to `packageManager`.
+- The Dockerfile builds with `pnpm@12.26.0`, which must stay equal to `packageManager`.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

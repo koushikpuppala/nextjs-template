@@ -32,7 +32,7 @@
 		"typescript": "~7.0.2",
 		"vitest": "~5.1.2"
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.26.0",
 	"description": "A basic Next.js template with Tailwind, Biome, Vitest, a health route and a Dockerfile.",
 	"author": "Koushikpuppala <support@koushikpuppala.com> (https://koushikpuppala.com)",
 	"license": "MIT",
