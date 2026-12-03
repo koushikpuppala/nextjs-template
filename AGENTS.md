@@ -58,6 +58,7 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 - `next.config.ts` sets `output: 'standalone'`, which the Dockerfile relies on. Keep `GET /api/health` cheap and free of dependencies: the Docker `HEALTHCHECK` calls it.
 - Tests live beside the source. Mock server actions with `vi.mock('actions/...')`. Secrets live in `.env*` files, never commit or print them. Add every setting to `.env.example` and `environment.d.ts`.
 - The Dockerfile installs `pnpm@12.26.0`, which must stay equal to `packageManager`.
+- Commit messages and PR titles follow Conventional Commits, because they decide the next release (`release.config.mjs`). Never edit `CHANGELOG.md` or the `package.json` version by hand: the release commit owns them.
 
 ## Gotchas
 
@@ -65,6 +66,7 @@ CI runs lint, build, unit tests, a Docker build, a dependency audit and a secret
 - Dates are formatted in UTC (`utils/format-date`) so the server and the browser print the same text. A local time zone would cause hydration errors.
 - pnpm refuses releases younger than a day (`minimumReleaseAge`). Do not add `minimumReleaseAgeExclude` entries: wait a day or pin the previous version.
 - Browser automation tabs that are not in front never finish React's streaming swap, so a page can look stuck on its loading text. Bring the tab to the front.
+- On every merge to `master`, `.github/workflows/release.yml` runs semantic-release, which pushes a `chore(release): x.y.z [skip ci]` commit and tags it. Pull before you start work, and keep `master` open to pushes from `github-actions[bot]`. The job only runs in `koushikpuppala/nextjs-template`.
 
 ## Context files
 

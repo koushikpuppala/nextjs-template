@@ -22,7 +22,7 @@
 	},
 	"files": {
 		"ignoreUnknown": true,
-		"includes": ["**", "!node_modules", "!.next", "!dist", "!build", "!coverage"]
+		"includes": ["**", "!node_modules", "!.next", "!dist", "!build", "!coverage", "!CHANGELOG.md"]
 	},
 	"formatter": {
 		"enabled": true,
