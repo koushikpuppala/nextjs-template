@@ -1,7 +1,25 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
-	"plugins": ["./biome/no-function-declaration.grit"],
-	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"plugins": [
+		"./biome/no-function-declaration.grit",
+		{
+			"path": "./biome/no-local-type-declaration.grit",
+			"includes": [
+				"src/**/*.ts",
+				"src/**/*.tsx",
+				"!src/types/**",
+				"!**/*.test.ts",
+				"!**/*.test.tsx",
+				"!**/environment.d.ts",
+				"!**/next-env.d.ts"
+			]
+		}
+	],
+	"vcs": {
+		"enabled": true,
+		"clientKind": "git",
+		"useIgnoreFile": true
+	},
 	"files": {
 		"ignoreUnknown": true,
 		"includes": ["**", "!node_modules", "!.next", "!dist", "!build", "!coverage"]
@@ -24,8 +42,12 @@
 			"next": "recommended"
 		},
 		"rules": {
-			"suspicious": { "noUnknownAtRules": "off" },
-			"performance": { "noNamespaceImport": "error" }
+			"suspicious": {
+				"noUnknownAtRules": "off"
+			},
+			"performance": {
+				"noNamespaceImport": "error"
+			}
 		}
 	},
 	"javascript": {
@@ -37,13 +59,38 @@
 			"quoteStyle": "single"
 		}
 	},
-	"html": { "formatter": { "indentScriptAndStyle": true, "selfCloseVoidElements": "always" } },
-	"css": { "parser": { "tailwindDirectives": true }, "formatter": { "quoteStyle": "single" } },
-	"assist": { "actions": { "source": { "preset": "recommended", "organizeImports": "off" } } },
+	"html": {
+		"formatter": {
+			"indentScriptAndStyle": true,
+			"selfCloseVoidElements": "always"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
+		},
+		"formatter": {
+			"quoteStyle": "single"
+		}
+	},
+	"assist": {
+		"actions": {
+			"source": {
+				"preset": "recommended",
+				"organizeImports": "off"
+			}
+		}
+	},
 	"overrides": [
 		{
 			"includes": ["**/next.config.ts"],
-			"linter": { "rules": { "performance": { "noNamespaceImport": "off" } } }
+			"linter": {
+				"rules": {
+					"performance": {
+						"noNamespaceImport": "off"
+					}
+				}
+			}
 		}
 	]
 }

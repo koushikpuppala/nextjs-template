@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import './globals.css'
+import { ToastProvider } from 'contexts/ToastContext'
+import 'styles/globals.css'
 
 export const metadata: Metadata = {
 	title: 'Next.js Template',
@@ -8,7 +9,9 @@ export const metadata: Metadata = {
 
 const RootLayout = ({ children }: LayoutProps<'/'>) => (
 	<html lang='en' className='h-full antialiased'>
-		<body className='flex min-h-full flex-col'>{children}</body>
+		<body className='flex min-h-full flex-col'>
+			<ToastProvider>{children}</ToastProvider>
+		</body>
 	</html>
 )
 
